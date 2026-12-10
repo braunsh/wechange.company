@@ -81,34 +81,74 @@
   document.querySelectorAll(".bio-modal").forEach((d) =>
     d.addEventListener("close", () => { bioOpener?.focus(); bioOpener = null; }));
 
-  // Testimonials: prev/next buttons and arrow keys move one card.
+  // Testimonials: a row of cards to slide through (swipe, trackpad, drag with the mouse,
+  // arrow buttons or arrow keys). Each card's panel has a slanted right edge, drawn here.
   const tq = document.getElementById("tq");
   if (tq) {
-    const step = (dir) => {
-      const card = tq.querySelector(".quote");
-      const gap = parseFloat(getComputedStyle(tq).columnGap) || 0;
-      tq.scrollBy({ left: dir * (card ? card.getBoundingClientRect().width + gap : 320) });
+    const cards = [...tq.querySelectorAll(".tq-card")];
+    const narrow = window.matchMedia("(max-width: 760px)");
+    const draw = (card) => {
+      const panel = card.querySelector(".tq-panel");
+      const w = panel.clientWidth, h = panel.clientHeight, r = 22, i = 0.75;
+      const s = narrow.matches ? 0 : Math.round(h * 0.17);
+      card.style.setProperty("--slant", s + "px");
+      const d = s
+        ? `M${i + r} ${i}H${w - s}L${w - i} ${h - i}H${i + r}A${r} ${r} 0 0 1 ${i} ${h - i - r}V${i + r}A${r} ${r} 0 0 1 ${i + r} ${i}Z`
+        : `M${i + r} ${i}H${w - i - r}A${r} ${r} 0 0 1 ${w - i} ${i + r}V${h - i - r}A${r} ${r} 0 0 1 ${w - i - r} ${h - i}H${i + r}A${r} ${r} 0 0 1 ${i} ${h - i - r}V${i + r}A${r} ${r} 0 0 1 ${i + r} ${i}Z`;
+      card.querySelectorAll(".tq-edge path").forEach((p) => p.setAttribute("d", d));
     };
+    const drawAll = () => cards.forEach(draw);
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver((entries) => entries.forEach((e) => draw(e.target.closest(".tq-card"))));
+      cards.forEach((c) => ro.observe(c.querySelector(".tq-panel")));
+    }
+    window.addEventListener("resize", drawAll);
+    drawAll();
+
+    const stepWidth = () => cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(tq).columnGap) || 0);
+    const step = (dir) => tq.scrollBy({ left: dir * stepWidth() });
     const prev = document.getElementById("tq-prev");
     const next = document.getElementById("tq-next");
     prev?.addEventListener("click", () => step(-1));
     next?.addEventListener("click", () => step(1));
+    tq.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
     // Arrows switch off at either end, so they never look live while doing nothing.
     const ends = () => {
       const max = tq.scrollWidth - tq.clientWidth;
       if (prev) prev.disabled = tq.scrollLeft <= 4;
       if (next) next.disabled = tq.scrollLeft >= max - 4;
-      // Keep keyboard focus on a live arrow instead of losing it with the disabled one.
-      if (document.activeElement === next && next.disabled) prev?.focus();
-      if (document.activeElement === prev && prev.disabled) next?.focus();
+      if (document.activeElement === next && next?.disabled) prev?.focus();
+      if (document.activeElement === prev && prev?.disabled) next?.focus();
     };
     tq.addEventListener("scroll", ends, { passive: true });
     window.addEventListener("resize", ends);
     ends();
-    tq.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+
+    // Mouse drag to slide (touch and trackpads already scroll natively).
+    let startX = 0, startLeft = 0, dragging = false;
+    tq.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true; startX = e.clientX; startLeft = tq.scrollLeft;
+      tq.classList.add("is-dragging");
+      tq.setPointerCapture(e.pointerId);
     });
+    tq.addEventListener("pointermove", (e) => {
+      if (dragging) tq.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      // Settle on the nearest card, then hand back to scroll-snap.
+      const w = stepWidth();
+      const target = Math.round(tq.scrollLeft / w) * w;
+      tq.classList.remove("is-dragging");
+      tq.scrollTo({ left: target, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    };
+    tq.addEventListener("pointerup", endDrag);
+    tq.addEventListener("pointercancel", endDrag);
   }
 
   // Contact dialog: opened by any [data-open-contact]; Send hands off to the live site's form.

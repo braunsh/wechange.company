@@ -99,12 +99,12 @@ class Content(unittest.TestCase):
 
 COPY = json.loads((ROOT / "tests/copy.json").read_text(encoding="utf-8"))
 ALLOWED_ABS = ("https://wechange.company", "https://www.linkedin.com/", "https://www.facebook.com/",
-               "https://www.instagram.com/", "https://fonts.googleapis.com", "https://fonts.gstatic.com", "tel:", "#", "mailto:")
+               "https://www.instagram.com/", "https://fonts.googleapis.com", "https://fonts.gstatic.com", "https://wa.me/", "#", "mailto:")
 SHELL_COPY = [
     "AI-era organizational transformation for software companies",
     "Your developers use AI. Are customers getting features sooner?",
     COPY["home"][2],
-    "See how we work", "Let's Talk", "© 2026 All Rights Reserved", "+972-54-4868614",
+    "See how we work", "Let's Talk", "© 2026 All Rights Reserved", "WhatsApp",
 ]
 
 
@@ -262,6 +262,41 @@ class Pages(unittest.TestCase):
             self.assertTrue(links, f)
             for link in links:
                 self.assertRegex(link, r"\?v=\d{8}[a-z]?$", f"{f}: {link}")
+
+    def test_whatsapp_replaces_the_phone_number(self):
+        for f, count in (("index.html", 3), ("blog/index.html", 2)):
+            src = (ROOT / f).read_text(encoding="utf-8")
+            self.assertNotIn("tel:", src, f)
+            self.assertNotIn("4868614<", src, f)
+            links = re.findall(r'<a class="whatsapp[^"]*" href="https://wa.me/972544868614"[^>]*>.*?</a>', src, re.S)
+            self.assertEqual(len(links), count, f)
+            for a in links:
+                self.assertIn("<svg", a)
+                self.assertIn('target="_blank"', a)
+                self.assertIn('rel="noopener"', a)
+
+    def test_header_has_a_whatsapp_link(self):
+        for f in ("index.html", "blog/index.html"):
+            src = (ROOT / f).read_text(encoding="utf-8")
+            header = re.search(r'<header class="site-header">.*?</header>', src, re.S).group(0)
+            self.assertIn('class="whatsapp header-wa"', header, f)
+            self.assertIn('href="https://wa.me/972544868614"', header, f)
+            self.assertIn('aria-label="Chat with WeChange on WhatsApp"', header, f)
+
+    def test_testimonials_slide_as_a_row_of_cards(self):
+        sec = self.section("testimonials")
+        self.assertRegex(sec, r'<div class="tq" id="tq" tabindex="0"')
+        cards = re.findall(r'<figure class="tq-card".*?</figure>', sec, re.S)
+        self.assertEqual(len(cards), 8)
+        for c in cards:
+            self.assertIn('class="tq-art"', c)
+            self.assertIn('class="tq-panel"', c)
+            self.assertRegex(c, r'<img class="tq-logo" src="assets/img/clients/[a-z-]+\.png" alt="[^"]+"')
+            self.assertIn("<blockquote>", c)
+            self.assertIn("<figcaption>", c)
+            self.assertNotRegex(c.split(">")[0], r"\shidden\b")
+        for i in ("tq-prev", "tq-next"):
+            self.assertIn(f'id="{i}"', sec)
 
     def test_menu_toggle_precedes_nav(self):
         # Keyboard users must reach the menu links right after opening the mobile menu.

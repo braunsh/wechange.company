@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css?v=20261210b">
+  <link rel="stylesheet" href="css/site.css?v=20261210g">
 </head>
 <body id="top">
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#top"><img src="assets/img/logo.png" alt="WeChange" width="80" height="62"></a>
+      <a class="whatsapp header-wa" href="https://wa.me/972544868614" target="_blank" rel="noopener" aria-label="Chat with WeChange on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
       <button class="btn header-cta" type="button" data-open-contact>Let's Talk</button>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span></span><b class="sr-only">Menu</b></button>
       <nav class="nav" id="nav" aria-label="Main">
@@ -223,66 +224,162 @@
             <h2 class="h2">Here’s what some of our customers say about us</h2>
           </div>
           <div class="arrows">
-            <button type="button" class="arrow" id="tq-prev" aria-label="Previous">&#8592;</button>
-            <button type="button" class="arrow" id="tq-next" aria-label="Next">&#8594;</button>
+            <button type="button" class="arrow" id="tq-prev" aria-label="Previous testimonial">&#8592;</button>
+            <button type="button" class="arrow" id="tq-next" aria-label="Next testimonial">&#8594;</button>
           </div>
         </div>
-        <div class="tq" id="tq" tabindex="0" aria-label="Testimonials">
-          <figure class="card quote">
-            <blockquote><p>Working with Shirly and Tommy, I appreciated the adaptability of the process, compared to consultants who provide limited solutions. You optimize teamwork and which ensures sustainability.</p></blockquote>
-            <figcaption>
-              <span><b>Michal Katz Kochman</b>Site Manager, Refinitiv</span>
-              <img src="assets/img/quotes/refinitiv.png" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+        <div class="tq" id="tq" tabindex="0" role="region" aria-label="Testimonials">
+          <figure class="tq-card" data-tone="deep" style="--turn:0deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/refinitiv.png" alt="Refinitiv" width="93" height="31" loading="lazy" draggable="false">
+                <blockquote><p>“Working with Shirly and Tommy, I appreciated the adaptability of the process, compared to consultants who provide limited solutions. You optimize teamwork and which ensures sustainability.”</p></blockquote>
+                <figcaption>— <b>Michal Katz Kochman</b>, Site Manager, Refinitiv</figcaption>
+              </div>
+            </div>
           </figure>
-          <figure class="card quote">
-            <blockquote><p>Shirly has been working with our team for a year, aiming to elevate an internal Amdocs organization's coaching capabilities. With extensive knowledge and experience, she has successfully scaled to thousands of employees and pushed the team forward.</p></blockquote>
-            <figcaption>
-              <span><b>Liat Palace</b>Director, Amdocs</span>
-              <img src="assets/img/quotes/amdocs.webp" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+          <figure class="tq-card" data-tone="green" style="--turn:90deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/amdocs.png" alt="Amdocs" width="69" height="42" loading="lazy" draggable="false">
+                <blockquote><p>“Shirly has been working with our team for a year, aiming to elevate an internal Amdocs organization's coaching capabilities. With extensive knowledge and experience, she has successfully scaled to thousands of employees and pushed the team forward.”</p></blockquote>
+                <figcaption>— <b>Liat Palace</b>, Director, Amdocs</figcaption>
+              </div>
+            </div>
           </figure>
-          <figure class="card quote">
-            <blockquote><p>You changed my perspective. You saved me from learning the hard way, time and time again. Personalized work with you allowed professional growth I'm thankful for. It felt like every word was history or data. It mattered. Not just to fix the system, but to preserve its components.</p></blockquote>
-            <figcaption>
-              <span><b>Paz Shabtai</b>Product Manager, Playtika</span>
-              <img src="assets/img/quotes/playtika.webp" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+          <figure class="tq-card" data-tone="orange" style="--turn:180deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/playtika.png" alt="Playtika" width="50" height="46" loading="lazy" draggable="false">
+                <blockquote><p>“You changed my perspective. You saved me from learning the hard way, time and time again. Personalized work with you allowed professional growth I'm thankful for. It felt like every word was history or data. It mattered. Not just to fix the system, but to preserve its components.”</p></blockquote>
+                <figcaption>— <b>Paz Shabtai</b>, Product Manager, Playtika</figcaption>
+              </div>
+            </div>
           </figure>
-          <figure class="card quote">
-            <blockquote><p>Shirly was proved to be THE agile coach, she seamlessly integrated into our scrum teams, sharing her experience and wisdom in a collaborative manner. Her personality and ability to respect decisions allowed for easy adoption of change. She also successfully practiced agile in our offshore development center.</p></blockquote>
-            <figcaption>
-              <span><b>Nir Pinhasov</b>VP Engineering, Playwise</span>
-              <img src="assets/img/quotes/playwize.png" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+          <figure class="tq-card" data-tone="deep" style="--turn:270deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/playwize.png" alt="Playwize" width="131" height="22" loading="lazy" draggable="false">
+                <blockquote><p>“Shirly was proved to be THE agile coach, she seamlessly integrated into our scrum teams, sharing her experience and wisdom in a collaborative manner. Her personality and ability to respect decisions allowed for easy adoption of change. She also successfully practiced agile in our offshore development center.”</p></blockquote>
+                <figcaption>— <b>Nir Pinhasov</b>, VP Engineering, Playwise</figcaption>
+              </div>
+            </div>
           </figure>
-          <figure class="card quote">
-            <blockquote><p>Your presence goes beyond Agile; it's invaluable to people. Every time challenges arise, your name comes up—it means a lot, especially to management.. Conversations with you are pure value. Now in a startup, I am armed with tools forged through our years together.</p></blockquote>
-            <figcaption>
-              <span><b>Saar Miron</b>Director of Product Management, Refinitiv</span>
-              <img src="assets/img/quotes/refinitiv.png" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+          <figure class="tq-card" data-tone="green" style="--turn:360deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/refinitiv.png" alt="Refinitiv" width="93" height="31" loading="lazy" draggable="false">
+                <blockquote><p>“Your presence goes beyond Agile; it's invaluable to people. Every time challenges arise, your name comes up—it means a lot, especially to management.. Conversations with you are pure value. Now in a startup, I am armed with tools forged through our years together.”</p></blockquote>
+                <figcaption>— <b>Saar Miron</b>, Director of Product Management, Refinitiv</figcaption>
+              </div>
+            </div>
           </figure>
-          <figure class="card quote">
-            <blockquote><p>The development managers truly took on the role of delivery managers. The product alignment improved, and the shift in mindset, towards something more lean, making MVPs and understanding it's not the end, is the change I'm most proud of. The Roadmap Sessions got better thanks to Erez.</p></blockquote>
-            <figcaption>
-              <span><b>Simon Grinberg</b>Senior game director, Playtika</span>
-              <img src="assets/img/quotes/playtika.webp" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+          <figure class="tq-card" data-tone="orange" style="--turn:450deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/playtika.png" alt="Playtika" width="50" height="46" loading="lazy" draggable="false">
+                <blockquote><p>“The development managers truly took on the role of delivery managers. The product alignment improved, and the shift in mindset, towards something more lean, making MVPs and understanding it's not the end, is the change I'm most proud of. The Roadmap Sessions got better thanks to Erez.”</p></blockquote>
+                <figcaption>— <b>Simon Grinberg</b>, Senior game director, Playtika</figcaption>
+              </div>
+            </div>
           </figure>
-          <figure class="card quote">
-            <blockquote><p>Shirly was instrumental in our Agile journey, combining personal mentoring, Agile spirit coaching, and organizational methods understanding. She analyzed team needs, suggested practical ideas, and was down-to-earth. As an R&amp;D manager, she managed to handle things differently, resulting in successful implementation of Agile in the department. Looking forward to working with her again.</p></blockquote>
-            <figcaption>
-              <span><b>Uri Saranga</b>CTO, Avante.com.vc</span>
-              <img src="assets/img/quotes/avante.webp" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+          <figure class="tq-card" data-tone="deep" style="--turn:540deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/avante.png" alt="Avante" width="74" height="39" loading="lazy" draggable="false">
+                <blockquote><p>“Shirly was instrumental in our Agile journey, combining personal mentoring, Agile spirit coaching, and organizational methods understanding. She analyzed team needs, suggested practical ideas, and was down-to-earth. As an R&amp;D manager, she managed to handle things differently, resulting in successful implementation of Agile in the department. Looking forward to working with her again.”</p></blockquote>
+                <figcaption>— <b>Uri Saranga</b>, CTO, Avante.com.vc</figcaption>
+              </div>
+            </div>
           </figure>
-          <figure class="card quote">
-            <blockquote><p>Tommy, you have the ability to distill from the noise the main thing: what's the problem? What can people do about the organization? I couldn't find anyone I could hold the kind of conversations with. Stop for a moment and look at things quietly. I knew I could be completely open even though you were talking to my managers, too.</p></blockquote>
-            <figcaption>
-              <span><b>Karin Sahar</b>Product Manager, Payoneer</span>
-              <img src="assets/img/quotes/payoneer.png" alt="" width="72" height="40" loading="lazy">
-            </figcaption>
+          <figure class="tq-card" data-tone="green" style="--turn:630deg">
+            <div class="tq-art" aria-hidden="true">
+              <span class="tq-glow tq-glow--a"></span><span class="tq-glow tq-glow--b"></span>
+              <svg class="tq-ring" viewBox="0 0 200 200">
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="0"/>
+              <circle class="arc arc--orange" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-25"/>
+              <circle class="arc arc--gray" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-50"/>
+              <circle class="arc arc--green" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-75"/>
+            </svg>
+            </div>
+            <div class="tq-panel">
+              <svg class="tq-edge" aria-hidden="true"><path class="tq-gap"/><path class="tq-line"/></svg>
+              <div class="tq-body">
+                <img class="tq-logo" src="assets/img/clients/payoneer.png" alt="Payoneer" width="89" height="32" loading="lazy" draggable="false">
+                <blockquote><p>“Tommy, you have the ability to distill from the noise the main thing: what's the problem? What can people do about the organization? I couldn't find anyone I could hold the kind of conversations with. Stop for a moment and look at things quietly. I knew I could be completely open even though you were talking to my managers, too.”</p></blockquote>
+                <figcaption>— <b>Karin Sahar</b>, Product Manager, Payoneer</figcaption>
+              </div>
+            </div>
           </figure>
         </div>
       </div>
@@ -293,7 +390,7 @@
           <h2 class="h2">Got more questions?</h2>
           <div class="ctas">
             <button class="btn" type="button" data-open-contact>Let's Talk</button>
-            <a class="phone" href="tel:+972544868614">+972-54-4868614</a>
+            <a class="whatsapp" href="https://wa.me/972544868614" target="_blank" rel="noopener" aria-label="Chat with WeChange on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
           </div>
         </div>
         <div class="ph"><img src="assets/img/team-group.jpg" alt="The WeChange team" loading="lazy"></div>
@@ -305,7 +402,7 @@
     <div class="wrap">
       <div class="brandcol">
         <span class="logo-tile"><img src="assets/img/logo.png" alt="WeChange" width="96" height="74"></span>
-        <p><a class="phone" href="tel:+972544868614">+972-54-4868614</a></p>
+        <p><a class="whatsapp" href="https://wa.me/972544868614" target="_blank" rel="noopener" aria-label="Chat with WeChange on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a></p>
       </div>
       <div>
         <h2>Site</h2>
@@ -386,6 +483,6 @@
     </div>
     <button class="cm-close" type="button" aria-label="Close" data-close-bio>&#215;</button>
   </dialog>
-  <script src="js/site.js?v=20261210b" defer></script>
+  <script src="js/site.js?v=20261210g" defer></script>
 </body>
 </html>
