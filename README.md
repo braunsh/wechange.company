@@ -18,10 +18,29 @@ python3 -m unittest discover -s tests -v
 node tests/blog-core.test.mjs
 ```
 
-## Refresh content from the live site
+## Refresh the blog after editing it in WordPress
+
+The blog reads a saved copy of the posts (`data/posts.json`), not WordPress itself.
+After changing titles, categories or adding posts, run this from this folder:
 
 ```bash
-python3 -I scripts/capture.py
+python3 -I scripts/capture.py --blog
 ```
+
+It updates titles, dates and categories, and downloads pictures only for new posts.
+Then check and publish:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+```bash
+git add -A && git commit -m "Refresh blog from WordPress" && git push
+```
+
+The preview updates a minute or two after the push.
+
+A full re-capture (`python3 -I scripts/capture.py`, no flag) downloads every image again;
+use it only if images themselves changed.
 
 Design: `docs/superpowers/specs/2026-12-10-facelift-design.md`

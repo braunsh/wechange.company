@@ -211,8 +211,6 @@ p { margin: 0; }
 #featured:empty + .posts { margin-top: 0; padding-top: 0; border-top: 0; }
 .post { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
 .post .ph { aspect-ratio: 16 / 9; border-radius: 14px; margin-bottom: 14px; }
-.post .ph img { transition: transform .4s; }
-.post:hover .ph img { transform: scale(1.03); }
 .post h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
 .post:hover h3 { color: var(--green-dark); }
 @media (max-width: 820px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -310,3 +308,31 @@ p { margin: 0; }
 .stack { scroll-margin-top: 90px; }
 @keyframes nudge { 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .bridge-arrow { animation: none; } }
+
+/* ---------- blog motion (after Cohere's blog) ---------- */
+/* pictures zoom inside their rounded frame */
+.feat .ph img, .post .ph img { transition: transform .3s ease-in-out; }
+.feat:hover .ph img, .feat:focus-visible .ph img, .post:hover .ph img, .post:focus-visible .ph img { transform: scale(1.1); }
+/* the brand-shape stand-ins come alive too */
+.feat .ph::before, .feat .ph::after, .post .ph::before, .post .ph::after { transition: transform .45s ease-in-out; }
+.feat:hover .ph::before, .post:hover .ph::before, .feat:focus-visible .ph::before, .post:focus-visible .ph::before { transform: scale(1.12); }
+.feat:hover .ph::after, .post:hover .ph::after, .feat:focus-visible .ph::after, .post:focus-visible .ph::after { transform: translate(12%, -10%) scale(1.15); }
+/* the arrow nudges forward */
+.lnk .arr { display: inline-block; margin-left: 6px; transition: transform .25s; }
+.feat:hover .arr, .feat:focus-visible .arr { transform: translateX(4px); }
+/* rolling pill labels */
+.roll { position: relative; display: block; overflow: hidden; }
+.roll > span { display: block; transition: transform .3s ease-out; }
+.roll > span + span { position: absolute; inset: 0; transform: translateY(110%); }
+.pill:hover .roll > span:first-child, .pill:focus-visible .roll > span:first-child { transform: translateY(-110%); }
+.pill:hover .roll > span + span, .pill:focus-visible .roll > span + span { transform: translateY(0); }
+/* cards rise in, one after another */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .5s ease-out both; animation-delay: calc(min(var(--d, 0), 12) * 45ms); }
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .roll > span { transition: none; }
+  .roll > span + span { display: none; }
+  .pill:hover .roll > span:first-child, .pill:focus-visible .roll > span:first-child { transform: none; }
+  .feat .ph img, .post .ph img, .feat .ph::before, .feat .ph::after, .post .ph::before, .post .ph::after, .lnk .arr { transition: none; transform: none !important; }
+}

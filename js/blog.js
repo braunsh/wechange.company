@@ -27,6 +27,24 @@ function media(post, i) {
   return box;
 }
 
+// Cohere-style rolling label: the text slides up and an identical copy rolls in from below.
+function roll(btn) {
+  const text = btn.textContent;
+  const wrap = el("span", "roll");
+  wrap.appendChild(el("span", null, text));
+  const copy = el("span", null, text);
+  copy.setAttribute("aria-hidden", "true");
+  wrap.appendChild(copy);
+  btn.replaceChildren(wrap);
+}
+
+// Cards rise in one after another each time the list is drawn.
+function rise(node, i) {
+  node.classList.add("rise");
+  node.style.setProperty("--d", i);
+  return node;
+}
+
 function meta(post) {
   const frag = document.createDocumentFragment();
   const cat = primaryCategory(post);
@@ -46,7 +64,9 @@ function featuredCard(post) {
   const d = el("time", "date", formatDate(post.date));
   d.dateTime = post.date;
   body.appendChild(d);
-  body.appendChild(el("span", "lnk", "Read more"));
+  const more = el("span", "lnk", "Read more");
+  more.appendChild(el("span", "arr", "→")).setAttribute("aria-hidden", "true");
+  body.appendChild(more);
   a.appendChild(body);
   return a;
 }
@@ -71,8 +91,8 @@ function render() {
   const { featured, rest } = pickFeatured(filterPosts(posts, category));
   const view = paginate(rest, page, PER_PAGE);
   page = view.page;
-  featuredEl.replaceChildren(...(featured && page === 1 ? [featuredCard(featured)] : []));
-  postsEl.replaceChildren(...view.items.map(postCard));
+  featuredEl.replaceChildren(...(featured && page === 1 ? [rise(featuredCard(featured), 0)] : []));
+  postsEl.replaceChildren(...view.items.map((p, i) => rise(postCard(p, i), i + 1)));
   pagerEl.replaceChildren();
   if (view.pages > 1) {
     const btn = (label, target, opts = {}) => {
@@ -104,6 +124,7 @@ function renderPills() {
     b.setAttribute("aria-pressed", "false");
     pillsEl.appendChild(b);
   }
+  pillsEl.querySelectorAll(".pill").forEach(roll);
   pillsEl.addEventListener("click", (e) => {
     const b = e.target.closest(".pill");
     if (!b) return;

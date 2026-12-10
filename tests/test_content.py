@@ -79,6 +79,14 @@ class Content(unittest.TestCase):
             if p["image"]:
                 self.assertNotIn("%", p["image"])
 
+    def test_posts_fall_back_to_social_image(self):
+        # These posts' featured media is private or deleted in WordPress, but the
+        # page's og:image still points to a real picture.
+        by_link = {p["link"].rstrip("/").rsplit("/", 1)[-1]: p for p in load_posts()}
+        self.assertIsNotNone(by_link["ai-open-office"]["image"], "AI Open Office lost its picture")
+        with_image = sum(1 for p in by_link.values() if p["image"])
+        self.assertGreaterEqual(with_image, 30)
+
     def test_images_exist(self):
         for p in load_posts():
             if p["image"]:
@@ -200,6 +208,16 @@ class Pages(unittest.TestCase):
         src = (ROOT / "index.html").read_text(encoding="utf-8")
         for a in ("services", "team", "testimonials", "contact"):
             self.assertTrue(f'id="{a}"' in src, f"missing anchor #{a}")
+
+    def test_blog_motion_respects_reduced_motion(self):
+        css = (ROOT / "css/site.css").read_text()
+        js = (ROOT / "js/blog.js").read_text()
+        self.assertIn("@keyframes rise", css)
+        self.assertIn('"roll"', js)
+        block = css[css.index("/* ---------- blog motion"):]
+        reduce = block[block.index("prefers-reduced-motion"):]
+        for sel in (".rise", ".roll", ".ph img"):
+            self.assertIn(sel, reduce, f"{sel} must be stilled under reduced motion")
 
     def test_paths_relative(self):
         files = html_files()
