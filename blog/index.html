@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeChange Thoughts – WeChange</title>
+  <meta name="description" content="Practical insights from the frontlines of AI adoption, software delivery, leadership and organizational change">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body id="top" class="blog-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/img/logo.png" alt="WeChange" width="80" height="62"></a>
+      <button class="btn header-cta" type="button" data-open-contact>Contact</button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span></span><b class="sr-only">Menu</b></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../#services">Services</a></li>
+          <li><a href="../#team">Team</a></li>
+          <li><a href="../#testimonials">Testimonials</a></li>
+          <li><a href="./" aria-current="page">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band blog-head">
+      <div class="wrap">
+        <h1>WeChange Thoughts</h1>
+        <p class="lede">Practical insights from the frontlines of AI adoption, software delivery, leadership and organizational change</p>
+        <div class="pills" id="pills" role="group" aria-label="Categories">
+          <button type="button" class="pill" aria-pressed="true" data-cat="">All</button>
+        </div>
+      </div>
+    </section>
+    <section class="band band--tight blog-body" aria-live="polite">
+      <div class="wrap">
+        <div id="featured"></div>
+        <div class="posts" id="posts"></div>
+        <nav class="pager" id="pager" aria-label="Pages"></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="brandcol">
+        <span class="logo-tile"><img src="../assets/img/logo.png" alt="WeChange" width="96" height="74"></span>
+        <p><a class="phone" href="tel:+972544868614">+972-54-4868614</a></p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../#services">Services</a></li>
+          <li><a href="../#team">Team</a></li>
+          <li><a href="../#testimonials">Testimonials</a></li>
+          <li><a href="./">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/wechange/">LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/WeChangeCompany/">Facebook</a></li>
+          <li><a href="https://www.instagram.com/wechange.company/">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="copyright">
+        <h2>© 2026 All Rights Reserved</h2>
+        <span>Site by</span><img src="../assets/img/effective-web.png" alt="Effective Web" width="96" height="20">
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="contact-modal" id="contact-modal" aria-labelledby="contact-title">
+    <div class="cm-side">
+      <h2 id="contact-title">Accelerate your business</h2>
+      <p>Fill out the form to get started today!</p>
+    </div>
+    <form class="cm-form" id="contact-form">
+      <label>Full Name<input name="name" autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Email<input name="email" type="email" autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="4"></textarea></label>
+      <button class="btn btn--dark" type="submit">Send</button>
+    </form>
+    <button class="cm-close" type="button" aria-label="Close" data-close-contact>&#215;</button>
+  </dialog>
+  <script src="../js/site.js" defer></script>
+  <script type="module" src="../js/blog.js"></script>
+</body>
+</html>

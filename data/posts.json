@@ -1,0 +1,992 @@
+[
+ {
+  "title": "The Doorman Fallacy",
+  "date": "2026-12-01",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-doorman-fallacy/",
+  "image": "assets/img/blog/the-doorman-fallacy.jpeg"
+ },
+ {
+  "title": "It’s not the strongest who survive today. It’s the ones who know how to change.",
+  "date": "2026-12-01",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/its-not-the-strongest-who-survive-today-its-the-ones-who-know-how-to-change/",
+  "image": "assets/img/blog/its-not-the-strongest-who-survive-today-its-the-ones-who-know-how-to-change.jpg"
+ },
+ {
+  "title": "Change doesn’t start with a plan",
+  "date": "2026-12-01",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/change-doesnt-start-with-a-plan/",
+  "image": "assets/img/blog/change-doesnt-start-with-a-plan.jpg"
+ },
+ {
+  "title": "AI Open Office",
+  "date": "2026-11-15",
+  "categories": [
+   "AI Transformation"
+  ],
+  "link": "https://wechange.company/ai-open-office/",
+  "image": null
+ },
+ {
+  "title": "Agile Project Management Easy With AI",
+  "date": "2024-04-04",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/agile-project-management-easy-with-ai/",
+  "image": "assets/img/blog/agile-project-management-easy-with-ai.jpg"
+ },
+ {
+  "title": "Embracing the True Essence of an MVP: A Product Manager’s Journey to Clarity",
+  "date": "2024-02-09",
+  "categories": [
+   "Agile",
+   "Uncategorized"
+  ],
+  "link": "https://wechange.company/embracing-the-true-essence-of-an-mvp-a-product-managers-journey-to-clarity/",
+  "image": "assets/img/blog/embracing-the-true-essence-of-an-mvp-a-product-managers-journey-to-clarity.webp"
+ },
+ {
+  "title": "The Newest Team Member: How GPT Refined or Planning Poker Session",
+  "date": "2024-02-05",
+  "categories": [
+   "Agile",
+   "Culture",
+   "Design",
+   "project management",
+   "Scrum"
+  ],
+  "link": "https://wechange.company/the-newest-team-member-how-gpt-refined-or-planning-poker-session/",
+  "image": "assets/img/blog/the-newest-team-member-how-gpt-refined-or-planning-poker-session.jpg"
+ },
+ {
+  "title": "GPT, in my view, stands out as a tool with significant potential for agile project management.",
+  "date": "2024-02-02",
+  "categories": [
+   "Agile",
+   "project management",
+   "Scrum"
+  ],
+  "link": "https://wechange.company/gpt-in-my-view-stands-out-as-a-tool-with-significant-potential-for-agile-project-management/",
+  "image": "assets/img/blog/gpt-in-my-view-stands-out-as-a-tool-with-significant-potential-for-agile-project-management.jpg"
+ },
+ {
+  "title": "The Future is Now: AI, ML, and Agile Shake Up Project Management",
+  "date": "2024-02-02",
+  "categories": [
+   "Agile",
+   "project management",
+   "Uncategorized"
+  ],
+  "link": "https://wechange.company/the-future-is-now-ai-ml-and-agile-shake-up-project-management/",
+  "image": "assets/img/blog/the-future-is-now-ai-ml-and-agile-shake-up-project-management.jpg"
+ },
+ {
+  "title": "MVP Generator with GPT",
+  "date": "2024-02-02",
+  "categories": [
+   "Agile",
+   "project management"
+  ],
+  "link": "https://wechange.company/mvp-generator-with-gpt/",
+  "image": "assets/img/blog/mvp-generator-with-gpt.jpg"
+ },
+ {
+  "title": "“What’s my Role?” The Product Owner of AI Products.",
+  "date": "2024-02-02",
+  "categories": [
+   "Uncategorized"
+  ],
+  "link": "https://wechange.company/whats-my-role-the-product-owner-of-ai-products/",
+  "image": "assets/img/blog/whats-my-role-the-product-owner-of-ai-products.jpg"
+ },
+ {
+  "title": "The Agile Values and Principles for Everyone",
+  "date": "2022-11-21",
+  "categories": [
+   "Agile",
+   "project management",
+   "Scrum"
+  ],
+  "link": "https://wechange.company/the-agile-values-and-principles-for-everyone-2/",
+  "image": "assets/img/blog/the-agile-values-and-principles-for-everyone-2.webp"
+ },
+ {
+  "title": "?Scrum for everyone! What is scrum In a nutshell",
+  "date": "2022-10-24",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/scrum-for-everyone-what-is-scrum-in-a-nutshell/",
+  "image": "assets/img/blog/scrum-for-everyone-what-is-scrum-in-a-nutshell.webp"
+ },
+ {
+  "title": "!Remember the Zeigarnik effect? Get your team to accomplish their tasks",
+  "date": "2022-08-28",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/remember-the-zeigarnik-effect-get-your-team-to-accomplish-their-tasks/",
+  "image": "assets/img/blog/remember-the-zeigarnik-effect-get-your-team-to-accomplish-their-tasks.webp"
+ },
+ {
+  "title": "4 reasons why best practice is not always best",
+  "date": "2022-08-21",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/4-reasons-why-best-practice-is-not-always-best/",
+  "image": "assets/img/blog/4-reasons-why-best-practice-is-not-always-best.webp"
+ },
+ {
+  "title": "To Kanban or not to Kanban?",
+  "date": "2021-12-21",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/to-kanban-or-not-to-kanban/",
+  "image": "assets/img/blog/to-kanban-or-not-to-kanban.jpg"
+ },
+ {
+  "title": "How to do a successful daily meeting",
+  "date": "2021-11-23",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-to-do-a-successful-daily-meeting/",
+  "image": "assets/img/blog/how-to-do-a-successful-daily-meeting.webp"
+ },
+ {
+  "title": "Leadership: essentials in interpersonal skills",
+  "date": "2020-12-10",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/leadership-essentials-in-interpersonal-skills/",
+  "image": "assets/img/blog/leadership-essentials-in-interpersonal-skills.webp"
+ },
+ {
+  "title": "Infographic – 3 ways to think about design thinking",
+  "date": "2020-12-04",
+  "categories": [
+   "Agile",
+   "Design"
+  ],
+  "link": "https://wechange.company/3-ways-to-think-about-design-thinking/",
+  "image": "assets/img/blog/3-ways-to-think-about-design-thinking.jpg"
+ },
+ {
+  "title": "5 different ways to think about design thinking.",
+  "date": "2020-11-24",
+  "categories": [
+   "Agile",
+   "Design"
+  ],
+  "link": "https://wechange.company/5-different-ways-to-think-about-design-thinking/",
+  "image": "assets/img/blog/5-different-ways-to-think-about-design-thinking.webp"
+ },
+ {
+  "title": "Dissecting innovation tools: the Empathy Map",
+  "date": "2020-11-10",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/dissecting-innovation-tools-the-empathy-map/",
+  "image": "assets/img/blog/dissecting-innovation-tools-the-empathy-map.webp"
+ },
+ {
+  "title": "Six steps for being a design thinker oriented leader",
+  "date": "2020-11-10",
+  "categories": [
+   "Agile",
+   "Design"
+  ],
+  "link": "https://wechange.company/six-steps-for-being-a-design-thinker-oriented-leader/",
+  "image": "assets/img/blog/six-steps-for-being-a-design-thinker-oriented-leader.webp"
+ },
+ {
+  "title": "Case studies – Great things you can do with design thinking",
+  "date": "2020-11-01",
+  "categories": [
+   "Agile",
+   "Design"
+  ],
+  "link": "https://wechange.company/case-studies-great-things-you-can-do-with-design-thinking/",
+  "image": "assets/img/blog/case-studies-great-things-you-can-do-with-design-thinking.jpg"
+ },
+ {
+  "title": "Why must you start thinking like a designer?",
+  "date": "2020-10-12",
+  "categories": [
+   "Agile",
+   "Design thinking"
+  ],
+  "link": "https://wechange.company/why-must-you-start-thinking-like-a-designer-right-now/",
+  "image": "assets/img/blog/why-must-you-start-thinking-like-a-designer-right-now.webp"
+ },
+ {
+  "title": "מדוע אני לא מצליח לחלק משימות עבודה גדולות ליחידות קטנות יותר?",
+  "date": "2020-09-16",
+  "categories": [
+   "Agile",
+   "Scrum"
+  ],
+  "link": "https://wechange.company/%d7%9e%d7%93%d7%95%d7%a2-%d7%90%d7%a0%d7%99-%d7%9c%d7%90-%d7%9e%d7%a6%d7%9c%d7%99%d7%97-%d7%9c%d7%97%d7%9c%d7%a7-%d7%9e%d7%a9%d7%99%d7%9e%d7%95%d7%aa-%d7%a2%d7%91%d7%95%d7%93%d7%94-%d7%92%d7%93-2/",
+  "image": "assets/img/blog/מדוע-אני-לא-מצליח-לחלק-משימות-עבודה-גד-2.jpg"
+ },
+ {
+  "title": "מיהו ה-Agile Coach ומה הוא עושה?",
+  "date": "2020-09-16",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/%d7%9e%d7%99%d7%94%d7%95-%d7%9e%d7%90%d7%9e%d7%9f-%d7%94%d7%90%d7%92%d7%99%d7%99%d7%9c-%d7%95%d7%9e%d7%94-%d7%aa%d7%a4%d7%a7%d7%99%d7%93%d7%95/",
+  "image": "assets/img/blog/מיהו-מאמן-האגייל-ומה-תפקידו.jpg"
+ },
+ {
+  "title": "How organizational agility will become the cornerstone to thrive in VUCA environments?",
+  "date": "2020-08-24",
+  "categories": [
+   "Agile",
+   "Organization agility"
+  ],
+  "link": "https://wechange.company/how-organizational-agility-will-become-the-cornerstone-to-thrive-in-vuca-environments/",
+  "image": "assets/img/blog/how-organizational-agility-will-become-the-cornerstone-to-thrive-in-vuca-environments.webp"
+ },
+ {
+  "title": "Taking care of your business after COVID-19",
+  "date": "2020-08-09",
+  "categories": [
+   "Agile",
+   "Business",
+   "Covid 19"
+  ],
+  "link": "https://wechange.company/taking-care-of-your-business-after-covid-19/",
+  "image": "assets/img/blog/taking-care-of-your-business-after-covid-19.webp"
+ },
+ {
+  "title": "Disruptive technologies in Agile Project leadership",
+  "date": "2020-07-23",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/disruptive-technologies-in-agile-project-leadership/",
+  "image": "assets/img/blog/disruptive-technologies-in-agile-project-leadership.webp"
+ },
+ {
+  "title": "Leader, Emerging in the age of disruption",
+  "date": "2020-07-14",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/emerging-as-a-leader-in-the-age-of-disruption/",
+  "image": null
+ },
+ {
+  "title": "The impact of an empowered team over HR recruitment process",
+  "date": "2020-07-08",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-impact-of-an-empowered-team-over-hr-recruitment-process/",
+  "image": null
+ },
+ {
+  "title": "A true Scrum team recruits its own members!",
+  "date": "2020-07-08",
+  "categories": [
+   "Scrum"
+  ],
+  "link": "https://wechange.company/a-true-scrum-team-recruits-its-own-members/",
+  "image": null
+ },
+ {
+  "title": "What does it take to be an agile business leader?",
+  "date": "2020-06-24",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/what-does-it-take-to-be-an-agile-business-leader/",
+  "image": null
+ },
+ {
+  "title": "Working from home?  Here are some insights from State of remote work 2020 surveys.",
+  "date": "2020-06-16",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/state-of-remote-work-2020/",
+  "image": null
+ },
+ {
+  "title": "Story points – number that tells the team a lot more then just size",
+  "date": "2020-06-08",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/story-points-number-that-tells-a-lot-on-the-team/",
+  "image": null
+ },
+ {
+  "title": "How to Combining agile and waterfall projects side by side?",
+  "date": "2020-05-25",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/combining-agile-and-waterfall-projects-side-by-side-hybrid/",
+  "image": null
+ },
+ {
+  "title": "C-SUIT Agility- A critical capability for today’s business",
+  "date": "2020-05-24",
+  "categories": [
+   "Agile",
+   "Business",
+   "Management",
+   "project management"
+  ],
+  "link": "https://wechange.company/c-suit-agility-a-critical-capability-for-todays-business-3/",
+  "image": null
+ },
+ {
+  "title": "The best solution for staying at home family during coronavirus crisis",
+  "date": "2020-05-07",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-best-solution-for-staying-at-home-family-during-coronavirus-crisis/",
+  "image": null
+ },
+ {
+  "title": "It is a fact, online video calls are exhausting. But why is that?",
+  "date": "2020-05-04",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/why-video-calls-are-so-exhausting/",
+  "image": null
+ },
+ {
+  "title": "Being & Doing Agile in Customer oriented care and Operations Organizations",
+  "date": "2020-04-27",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/agile-in-customer-oriented-care-and-operations-organizations/",
+  "image": null
+ },
+ {
+  "title": "How to deal with employee’s stress of working from home in corona virus days?",
+  "date": "2020-04-21",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-to-deal-with-employees-stress-of-working-from-home-in-corona-virus-days/",
+  "image": null
+ },
+ {
+  "title": "Tips for online retrospectives",
+  "date": "2020-04-12",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/tips-for-online-retrospectives/",
+  "image": null
+ },
+ {
+  "title": "Online Agile Games for working from home Teams",
+  "date": "2020-04-02",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/online-agile-games-for-working-from-home-teams/",
+  "image": null
+ },
+ {
+  "title": "Working from home ? Overcoming remote challenges of PI planning #SAFe",
+  "date": "2020-04-02",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/working-from-home-overcoming-remote-challenges-of-pi-planning-safe/",
+  "image": null
+ },
+ {
+  "title": "Agile delivery under corona conditions",
+  "date": "2020-04-02",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/agile-delivery-under-corona-conditions/",
+  "image": null
+ },
+ {
+  "title": "How to manage project risks in agile?",
+  "date": "2020-04-02",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-to-manage-project-risks-in-agile/",
+  "image": null
+ },
+ {
+  "title": "How to test user stories in Scrum?",
+  "date": "2020-02-26",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-to-test-user-stories-in-scrum/",
+  "image": null
+ },
+ {
+  "title": "Creating a realistic agile project budge – case study – customer implementation",
+  "date": "2020-01-28",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/creating-a-realistic-agile-project-budge-case-study-customer-implementation/",
+  "image": null
+ },
+ {
+  "title": "How to do performance review to Agile employees?",
+  "date": "2020-01-15",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-to-do-performance-review-in-agile-environment/",
+  "image": null
+ },
+ {
+  "title": "MVP is not a BETA",
+  "date": "2020-01-06",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/mvp-is-not-a-beta/",
+  "image": null
+ },
+ {
+  "title": "What’s the role of the tech lead in agile?",
+  "date": "2019-12-30",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-role-of-the-tech-lead-in-agile/",
+  "image": null
+ },
+ {
+  "title": "Why Some Working Team Cannot Become Collaborative Productive Teams?",
+  "date": "2019-12-29",
+  "categories": [
+   "Agile",
+   "scrum"
+  ],
+  "link": "https://wechange.company/how-to-measure-psychological-safety-in-your-team/",
+  "image": null
+ },
+ {
+  "title": "Are you measuring Velocity? Is it good or bad?",
+  "date": "2019-12-17",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/are-you-measuring-velocity-is-it-good-or-bad/",
+  "image": null
+ },
+ {
+  "title": "מיהו מאמן אג’ייל ומה התפקיד שלו בארגון?",
+  "date": "2019-12-11",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/%d7%9e%d7%99%d7%94%d7%95-%d7%9e%d7%90%d7%9e%d7%9f-%d7%90%d7%92%d7%99%d7%99%d7%9c-%d7%95%d7%9e%d7%94-%d7%94%d7%aa%d7%a4%d7%a7%d7%99%d7%93-%d7%a9%d7%9c%d7%95-%d7%91%d7%90%d7%a8%d7%92%d7%95%d7%9f/",
+  "image": null
+ },
+ {
+  "title": "מהו תפקידו של הסקראם מאסטר?",
+  "date": "2019-12-03",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/%d7%9e%d7%94%d7%95-%d7%aa%d7%a4%d7%a7%d7%99%d7%93%d7%95-%d7%a9%d7%9c-%d7%94%d7%a1%d7%a7%d7%a8%d7%90%d7%9d-%d7%9e%d7%a1%d7%98%d7%a8/",
+  "image": "assets/img/blog/מהו-תפקידו-של-הסקראם-מסטר.webp"
+ },
+ {
+  "title": "TIPS FOR ACHIEVING BUSINESS AGILITY FOR YOUR ORGANIZATION",
+  "date": "2019-11-26",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/tips-for-achieving-business-agility-for-your-organization/",
+  "image": null
+ },
+ {
+  "title": "Why I Don’t Like To Use SAFe When Implementing Agile At Scale?",
+  "date": "2019-11-19",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/why-i-dont-like-to-use-safe-when-implementing-agile-at-scale-a-critical-view-on-scaled-agile-framework/",
+  "image": null
+ },
+ {
+  "title": "Why scrum meetings can become boring and ineffective?",
+  "date": "2019-11-12",
+  "categories": [
+   "scrum"
+  ],
+  "link": "https://wechange.company/why-scrum-meeting-can-become-boring-and-ineffective/",
+  "image": null
+ },
+ {
+  "title": "Why Pharma companies should adopt agile?",
+  "date": "2019-11-06",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/why-pharma-companies-should-adopt-agile/",
+  "image": null
+ },
+ {
+  "title": "Will Developers Working from Home Kill your Agile? Of Course Not!",
+  "date": "2019-10-23",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/will-developers-working-from-home-kill-your-agile-of-course-not/",
+  "image": null
+ },
+ {
+  "title": "How to Sell Agile to Executives?",
+  "date": "2019-10-16",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-to-sell-agile-to-executives/",
+  "image": null
+ },
+ {
+  "title": "בקצב הקנבן- יישום מערך פגישות לתרבות ארגונית אפקטיבית",
+  "date": "2019-10-06",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/%d7%91%d7%a7%d7%a6%d7%91-%d7%94%d7%a7%d7%a0%d7%91%d7%9f-%d7%99%d7%99%d7%a9%d7%95%d7%9d-%d7%9e%d7%a2%d7%a8%d7%9a-%d7%a4%d7%92%d7%99%d7%a9%d7%95%d7%aa-%d7%9c%d7%aa%d7%a8%d7%91%d7%95%d7%aa-%d7%90%d7%a8/",
+  "image": null
+ },
+ {
+  "title": "What Is The Ideal Scrum Team Size? The answer – it should be a team decision.",
+  "date": "2019-10-02",
+  "categories": [
+   "scrum"
+  ],
+  "link": "https://wechange.company/what-is-the-ideal-scrum-team-size-the-answer-it-should-be-a-team-decision/",
+  "image": null
+ },
+ {
+  "title": "Is Agile a friend with Autism?",
+  "date": "2019-09-24",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/is-agile-a-friend-with-autism/",
+  "image": null
+ },
+ {
+  "title": "The need to change Vs. The need to stay the same",
+  "date": "2019-09-11",
+  "categories": [
+   "Agile",
+   "scrum"
+  ],
+  "link": "https://wechange.company/resistance-to-change/",
+  "image": null
+ },
+ {
+  "title": "סקראם ואג’ייל: מה כל כך מלחיץ בגישות פיתוח זריזות?",
+  "date": "2019-09-06",
+  "categories": [
+   "Agile",
+   "Scrum"
+  ],
+  "link": "https://wechange.company/scrumagile-post/",
+  "image": null
+ },
+ {
+  "title": "What’s so special in financial organizations going agile, and why?",
+  "date": "2019-08-22",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/what-so-special-in-financial-organizations-going-agile-and-why/",
+  "image": null
+ },
+ {
+  "title": "Scrum if taken the wrong way can ruin your day",
+  "date": "2019-08-14",
+  "categories": [
+   "scrum"
+  ],
+  "link": "https://wechange.company/scrum-if-taken-the-wrong-way-can-ruin-your-day/",
+  "image": null
+ },
+ {
+  "title": "The scrum team burn down chart",
+  "date": "2019-08-04",
+  "categories": [
+   "Agile",
+   "scrum"
+  ],
+  "link": "https://wechange.company/the-scrum-team-burn-down-chart/",
+  "image": null
+ },
+ {
+  "title": "Event Storming – מה זה?",
+  "date": "2019-07-31",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/event-storming-%d7%9e%d7%94-%d7%96%d7%94/",
+  "image": null
+ },
+ {
+  "title": "What Is The Ideal Scrum Team Size? The answer – it should be a team decision.",
+  "date": "2019-07-24",
+  "categories": [
+   "Agile",
+   "kanban",
+   "scrum"
+  ],
+  "link": "https://wechange.company/what-is-the-ideal-scrum-team-size-the-answer-its-should-be-a-team-decision/",
+  "image": null
+ },
+ {
+  "title": "THE CONSEQUENCES OF INTERRUPTING A PROGRAMMER",
+  "date": "2019-07-17",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-consequences-of-interrupting-a-programmer/",
+  "image": null
+ },
+ {
+  "title": "What do we mean by “Shift Left” ?",
+  "date": "2019-07-10",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/what-do-we-mean-by-shift-left/",
+  "image": null
+ },
+ {
+  "title": "How to kick start your kanban journey",
+  "date": "2019-07-03",
+  "categories": [
+   "Agile",
+   "kanban"
+  ],
+  "link": "https://wechange.company/kanban-system/",
+  "image": null
+ },
+ {
+  "title": "What are the Kanban Cadences?",
+  "date": "2019-06-26",
+  "categories": [
+   "Agile",
+   "kanban"
+  ],
+  "link": "https://wechange.company/what-are-the-kanban-cadences-2/",
+  "image": null
+ },
+ {
+  "title": "What’s The Role Of The Scrum master In Scrum?",
+  "date": "2019-06-26",
+  "categories": [
+   "scrum"
+  ],
+  "link": "https://wechange.company/whats-the-role-of-the-scrum-master-in-scrum/",
+  "image": null
+ },
+ {
+  "title": "How a Flow Manager Helps Teams Deliver, Fast and Smoothly?",
+  "date": "2019-06-12",
+  "categories": [
+   "Agile",
+   "kanban"
+  ],
+  "link": "https://wechange.company/how-a-flow-manager-helps-teams-deliver-fast-and-smoothly/",
+  "image": null
+ },
+ {
+  "title": "We are all in this together – Building the “whole team approach” – What does it mean?",
+  "date": "2019-06-06",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/we-are-all-in-this-together-building-the-whole-team-approach-what-does-it-mean/",
+  "image": null
+ },
+ {
+  "title": "Things you need to consider when wishing to go into a great Scrum Journey",
+  "date": "2019-05-29",
+  "categories": [
+   "scrum"
+  ],
+  "link": "https://wechange.company/things-you-need-to-consider-when-wishing-to-go-into-a-great-scrum-journey/",
+  "image": null
+ },
+ {
+  "title": "Why some companies prefer an external scrum master ?",
+  "date": "2019-05-22",
+  "categories": [
+   "Agile",
+   "scrum"
+  ],
+  "link": "https://wechange.company/why-some-companies-prefer-an-external-scrum-master/",
+  "image": null
+ },
+ {
+  "title": "What does a “Leadership in a VUCA World.” means?",
+  "date": "2019-05-15",
+  "categories": [
+   "Agile",
+   "Business",
+   "DevOps",
+   "kanban"
+  ],
+  "link": "https://wechange.company/what-does-a-leadership-in-a-vuca-world-means-2/",
+  "image": null
+ },
+ {
+  "title": "Does Certification Really Makes Better Professionals?",
+  "date": "2019-05-09",
+  "categories": [
+   "Agile",
+   "DevOps",
+   "kanban",
+   "Lean"
+  ],
+  "link": "https://wechange.company/does-certification-really-makes-better-professionals/",
+  "image": null
+ },
+ {
+  "title": "The Agile Product Owner Vs. Product Manager",
+  "date": "2019-05-01",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-agile-product-owner-vs-product-manager/",
+  "image": null
+ },
+ {
+  "title": "What a CEO Understood About Agile? A CEO story",
+  "date": "2019-04-24",
+  "categories": [
+   "Agile",
+   "DevOps",
+   "kanban",
+   "Lean"
+  ],
+  "link": "https://wechange.company/what-a-ceo-understood-about-agile-a-ceo-story/",
+  "image": null
+ },
+ {
+  "title": "What does a “Leadership in a VUCA World.” means?",
+  "date": "2019-04-17",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/what-does-a-leadership-in-a-vuca-world-means/",
+  "image": null
+ },
+ {
+  "title": "How to Calculate Agile Project Budgets",
+  "date": "2019-04-11",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-to-calculate-agile-project-budgets/",
+  "image": null
+ },
+ {
+  "title": "What a CEO needs to Understand about Agile?",
+  "date": "2019-02-27",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/what-a-ceo-needs-to-understand-about-agile/",
+  "image": null
+ },
+ {
+  "title": "The CIO’s Guide to Agile Development – CIO Journal",
+  "date": "2018-11-20",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-cios-guide-to-agile-development-cio-journal/",
+  "image": null
+ },
+ {
+  "title": "Online Free Course – Agile Product Owner – Basics (request access)",
+  "date": "2018-11-04",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/blog-agile-product-owner/",
+  "image": null
+ },
+ {
+  "title": "What Is the Difference between an Agile Coach and a ScrumMaster",
+  "date": "2018-10-25",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/what-is-the-difference-between-an-agile-coach-and-a-scrummaster/",
+  "image": null
+ },
+ {
+  "title": "Why can’t I divide large chunk of work into smaller ones?",
+  "date": "2018-07-15",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/why-cant-i-divide-large-chunk-of-work-into-smaller-ones/",
+  "image": null
+ },
+ {
+  "title": "The Agile Values and Principles for Everyone",
+  "date": "2018-05-28",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-agile-values-and-principles-for-everyone/",
+  "image": null
+ },
+ {
+  "title": "Validation of Agile Coaching value – Howto",
+  "date": "2018-05-23",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/validation-of-agile-coaching-value-howto/",
+  "image": null
+ },
+ {
+  "title": "Why is it difficult for Delivery and Development to work together? (#2)",
+  "date": "2018-05-12",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/why-is-it-difficult-for-delivery-and-development-to-work-together-2/",
+  "image": null
+ },
+ {
+  "title": "#Kanban evolution Boards journey of a true #scrum team",
+  "date": "2018-04-11",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/kanban-evolution-boards-journey-of-a-true-scrum-team/",
+  "image": null
+ },
+ {
+  "title": "What is the role of an #Agile Product Manager vs. #Agile Product Owner ?",
+  "date": "2018-03-23",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/what-is-the-role-of-an-agile-product-manager-vs-agile-product-owner/",
+  "image": null
+ },
+ {
+  "title": "How does an #agile Friendly Work-space looks like?",
+  "date": "2018-03-17",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/how-does-an-agile-friendly-work-space-looks-like/",
+  "image": null
+ },
+ {
+  "title": "100% user story completion vs 100% productivity?",
+  "date": "2018-03-10",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/scrum-user-story/",
+  "image": null
+ },
+ {
+  "title": "From scrum to agile – Agility in practice from the trenches (in a scaled agile organization)",
+  "date": "2018-02-19",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/from-scrum-to-agile/",
+  "image": null
+ },
+ {
+  "title": "The need to grow local #Agile change agents",
+  "date": "2018-02-16",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/need-grow-local-agile-change-agents/",
+  "image": null
+ },
+ {
+  "title": "What the role of a DevOps coach?   Part 3:  What are the differences between Agile and DevOps?",
+  "date": "2017-10-25",
+  "categories": [
+   "Agile",
+   "DevOps"
+  ],
+  "link": "https://wechange.company/role-devops-coach-part-3-differences-agile-devops/",
+  "image": null
+ },
+ {
+  "title": "What the role of a #DevOps coach? Part 2: What is Holistic #DevOps ?",
+  "date": "2017-09-11",
+  "categories": [
+   "DevOps"
+  ],
+  "link": "https://wechange.company/role-devops-coach-part-2-holistic-devops/",
+  "image": null
+ },
+ {
+  "title": "11 rules of thumb to help you measure the success of your #Agile/ #DevOps coach",
+  "date": "2017-09-05",
+  "categories": [
+   "Agile",
+   "DevOps"
+  ],
+  "link": "https://wechange.company/11-rules-thumb-help-measure-success-agiledevops-coach/",
+  "image": null
+ },
+ {
+  "title": "5 Top tools that every scrum master should know about",
+  "date": "2014-05-13",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/5-top-tools-that-every-scrum-master-should-know-about/",
+  "image": null
+ },
+ {
+  "title": "The Agile Testing Mindset in the DevOps World. Part 1 : Why culture is part of DevOps?",
+  "date": "2014-05-12",
+  "categories": [
+   "Agile"
+  ],
+  "link": "https://wechange.company/the-agile-testing-mindset/",
+  "image": null
+ }
+]

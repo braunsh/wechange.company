@@ -1,0 +1,230 @@
+import json
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+FIXED_ASSETS = [
+    "assets/img/logo.png",
+    "assets/img/favicon.png",
+    "assets/img/team/shirly.jpg",
+    "assets/img/team/tommy.jpg",
+    "assets/img/team/sharon.jpg",
+    "assets/img/team/naama.jpg",
+    "assets/img/team-group.jpg",
+]
+
+
+def load_posts():
+    return json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))
+
+
+class _Text(HTMLParser):
+    SKIP = {"script", "style", "noscript"}
+
+    def __init__(self):
+        super().__init__()
+        self.parts, self.attrs, self._skip = [], [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self._skip += 1
+        self.attrs.append((tag, dict(attrs)))
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self._skip:
+            self._skip -= 1
+
+    def handle_data(self, data):
+        if not self._skip:
+            self.parts.append(data)
+
+
+def parse(path):
+    p = _Text()
+    p.feed((ROOT / path).read_text(encoding="utf-8"))
+    text = re.sub(r"\s+", " ", " ".join(p.parts))
+    return text, p.attrs
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+class Content(unittest.TestCase):
+    def test_posts_shape(self):
+        posts = load_posts()
+        self.assertGreaterEqual(len(posts), 20)
+        for p in posts:
+            self.assertEqual(set(p), {"title", "date", "categories", "link", "image"})
+            self.assertTrue(p["link"].startswith("https://wechange.company/"))
+            self.assertRegex(p["date"], r"^\d{4}-\d{2}-\d{2}$")
+        dates = [p["date"] for p in posts]
+        self.assertEqual(dates, sorted(dates, reverse=True))
+
+    def test_titles_decoded(self):
+        posts = load_posts()
+        for p in posts:
+            self.assertNotIn("&#", p["title"])
+            self.assertNotIn("&amp;", p["title"])
+        by_link = {p["link"]: p for p in posts}
+        post = by_link["https://wechange.company/its-not-the-strongest-who-survive-today-its-the-ones-who-know-how-to-change/"]
+        self.assertEqual(post["title"], "It’s not the strongest who survive today. It’s the ones who know how to change.")
+
+    def test_image_paths_are_url_safe(self):
+        # A literal "%" in a file name 404s on real web servers (they decode it first).
+        for p in load_posts():
+            if p["image"]:
+                self.assertNotIn("%", p["image"])
+
+    def test_images_exist(self):
+        for p in load_posts():
+            if p["image"]:
+                self.assertTrue((ROOT / p["image"]).is_file(), p["image"])
+        for a in FIXED_ASSETS:
+            self.assertTrue((ROOT / a).is_file(), a)
+        self.assertGreaterEqual(len(list((ROOT / "assets/img/clients").iterdir())), 26)
+        self.assertGreaterEqual(len(list((ROOT / "assets/img/quotes").iterdir())), 6)
+
+
+COPY = json.loads((ROOT / "tests/copy.json").read_text(encoding="utf-8"))
+ALLOWED_ABS = ("https://wechange.company", "https://www.linkedin.com/", "https://www.facebook.com/",
+               "https://www.instagram.com/", "https://fonts.googleapis.com", "https://fonts.gstatic.com", "tel:", "#", "mailto:")
+SHELL_COPY = [
+    "AI-era organizational transformation for software companies",
+    "Your developers use AI. Are customers getting features sooner?",
+    COPY["home"][2],
+    "about us", "Let's Talk", "© 2026 All Rights Reserved", "+972-54-4868614",
+]
+
+
+def html_files():
+    return [p.relative_to(ROOT).as_posix() for p in ROOT.glob("**/*.html")
+            if "docs" not in p.parts and ".superpowers" not in p.parts]
+
+
+class Pages(unittest.TestCase):
+    def assertCopy(self, path, strings):
+        text, _ = parse(path)
+        missing = [s for s in strings if norm(s) not in text]
+        self.assertEqual(missing, [], f"missing in {path}")
+
+    def test_shell_copy(self):
+        self.assertCopy("index.html", SHELL_COPY)
+
+    def test_sections_copy(self):
+        home = COPY["home"]
+        start = home.index("What we do")
+        end = home.index("Testimonials")
+        self.assertCopy("index.html", home[start:end])
+
+    def section(self, cls):
+        src = (ROOT / "index.html").read_text(encoding="utf-8")
+        m = re.search(r'<section class="[^"]*\b%s\b[^"]*".*?</section>' % cls, src, re.S)
+        self.assertIsNotNone(m, f"section .{cls} missing")
+        return m.group(0)
+
+    def test_hero_has_no_image_but_animated_background(self):
+        hero = self.section("hero")
+        self.assertNotIn("<img", hero)
+        self.assertIn('class="hero-art"', hero)
+
+    def test_services_intro_and_story_rows_share_one_section(self):
+        sec = self.section("what")
+        self.assertIn('id="services"', sec)
+        self.assertIn("We Work Where Change Happens", sec)
+        self.assertEqual(sec.count('class="story-card'), 6)
+        self.assertNotIn("Our services", (ROOT / "index.html").read_text(encoding="utf-8"))
+
+    def test_bridge_leads_from_intro_into_story_rows(self):
+        sec = self.section("what")
+        steps, bridge, stack = (sec.index('class="steps"'), sec.find('class="bridge"'),
+                                sec.index('id="story-stack"'))
+        self.assertTrue(steps < bridge < stack, "bridge must sit between the steps and the service rows")
+        self.assertIn('href="#story-stack"', sec[bridge:stack])
+
+    def test_team_cards_open_a_bio_dialog(self):
+        src = (ROOT / "index.html").read_text(encoding="utf-8")
+        team = self.section("team")
+        self.assertEqual(team.count("data-open-bio="), 4)
+        for key in ("shirly", "tommy", "sharon", "naama"):
+            self.assertIn(f'data-open-bio="{key}"', team)
+            self.assertIn(f'id="bio-{key}"', src)
+        self.assertEqual(src.count('class="bio-placeholder"'), 4)
+
+    def test_team_linkedin_links(self):
+        # Profile links as listed on the live site's team section.
+        src = (ROOT / "index.html").read_text(encoding="utf-8")
+        for key, slug in (("shirly", "shirlyr"), ("tommy", "tommyq"),
+                          ("sharon", "sharon-braun"), ("naama", "naama-gafni-lifshitz")):
+            dialog = re.search(r'<dialog class="bio-modal" id="bio-%s".*?</dialog>' % key, src, re.S).group(0)
+            self.assertIn(f'href="https://www.linkedin.com/in/{slug}/"', dialog)
+
+    def test_home_copy(self):
+        self.assertCopy("index.html", COPY["home"])
+
+    def test_blog_copy(self):
+        self.assertCopy("blog/index.html", COPY["blog"] + ["All"])
+        src = (ROOT / "blog/index.html").read_text(encoding="utf-8")
+        for needle in ('id="pills"', 'id="featured"', 'id="posts"', 'id="pager"', '../js/blog.js'):
+            self.assertTrue(needle in src, f"blog page lacks {needle}")
+
+    def test_dialog_on_every_page(self):
+        for f in html_files():
+            src = (ROOT / f).read_text(encoding="utf-8")
+            if "data-open-contact" in src:
+                self.assertTrue('id="contact-modal"' in src, f"{f} lacks the contact dialog")
+
+    def test_menu_toggle_precedes_nav(self):
+        # Keyboard users must reach the menu links right after opening the mobile menu.
+        for f in ("index.html", "blog/index.html"):
+            src = (ROOT / f).read_text(encoding="utf-8")
+            self.assertLess(src.index('id="nav-toggle"'), src.index('id="nav"'), f)
+
+    def test_small_green_text_contrast(self):
+        css = (ROOT / "css/site.css").read_text(encoding="utf-8")
+        hexval = re.search(r"--green-text:\s*(#[0-9a-fA-F]{6})", css)
+        self.assertIsNotNone(hexval, "--green-text token missing")
+        kicker = re.search(r"\.kicker\s*{[^}]*}", css).group(0)
+        self.assertIn("var(--green-text)", kicker)
+
+        def lum(h):
+            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        self.assertGreaterEqual((1.05) / (lum(hexval.group(1)) + 0.05), 4.5)
+
+    def test_anchors(self):
+        src = (ROOT / "index.html").read_text(encoding="utf-8")
+        for a in ("services", "team", "testimonials", "contact"):
+            self.assertTrue(f'id="{a}"' in src, f"missing anchor #{a}")
+
+    def test_paths_relative(self):
+        files = html_files()
+        self.assertIn("index.html", files)
+        for f in files:
+            _, attrs = parse(f)
+            base = (ROOT / f).parent
+            for tag, a in attrs:
+                for key in ("href", "src"):
+                    v = a.get(key)
+                    if v is None:
+                        continue
+                    self.assertFalse(v.startswith("/"), f"{f}: absolute path {v}")
+                    if v.startswith(("http:", "https:")):
+                        self.assertTrue(v.startswith(ALLOWED_ABS), f"{f}: unexpected URL {v}")
+                        continue
+                    if v.startswith(ALLOWED_ABS) or v == "":
+                        continue
+                    target = v.split("#")[0].split("?")[0]
+                    if target:
+                        resolved = (base / target)
+                        if target.endswith("/"):
+                            resolved = resolved / "index.html"
+                        self.assertTrue(resolved.exists(), f"{f}: missing {v}")
+
+
+if __name__ == "__main__":
+    unittest.main()
