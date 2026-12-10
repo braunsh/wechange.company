@@ -104,7 +104,7 @@ SHELL_COPY = [
     "AI-era organizational transformation for software companies",
     "Your developers use AI. Are customers getting features sooner?",
     COPY["home"][2],
-    "about us", "Let's Talk", "© 2026 All Rights Reserved", "+972-54-4868614",
+    "See how we work", "Let's Talk", "© 2026 All Rights Reserved", "+972-54-4868614",
 ]
 
 
@@ -152,6 +152,75 @@ class Pages(unittest.TestCase):
                                 sec.index('id="story-stack"'))
         self.assertTrue(steps < bridge < stack, "bridge must sit between the steps and the service rows")
         self.assertIn('href="#story-stack"', sec[bridge:stack])
+
+    def stack(self):
+        sec = self.section("what")
+        return sec[sec.index('id="story-stack"'):sec.index('class="statement')]
+
+    def cards(self):
+        return re.findall(r'<article class="story-card.*?</article>', self.stack(), re.S)
+
+    def test_services_follow_the_three_steps(self):
+        order = ["Understand", "Work Together", "Make It Last"]
+        tags = [re.search(r'class="step-tag">([^<]+)<', c).group(1).split("·")[-1].strip() for c in self.cards()]
+        self.assertEqual(tags, sorted(tags, key=order.index), "cards must follow the step order")
+        self.assertEqual(set(tags), set(order))
+        self.assertIn("Find where AI is helping delivery", self.cards()[0])
+
+    def test_one_service_leads(self):
+        cards = self.cards()
+        self.assertIn("story-card--lead", cards[0])
+        self.assertEqual(sum("story-card--lead" in c for c in cards), 1)
+
+    def test_service_headings_share_one_pattern(self):
+        for c in self.cards():
+            h = re.search(r"<h3>(.*?)</h3>", c).group(1)
+            self.assertFalse(h.endswith("."), h)
+            words = h.split()[1:]
+            self.assertEqual([w for w in words if w[0].isupper() and w != "AI"], [], h)
+            self.assertNotIn('class="sub"', c)
+
+    def test_services_have_one_call_to_action(self):
+        sec = self.section("what")
+        self.assertEqual(self.stack().count("data-open-contact"), 0)
+        self.assertEqual(sec.count("data-open-contact"), 1)
+        self.assertGreater(sec.index("data-open-contact"), sec.index('id="story-stack"'))
+
+    def test_service_art_is_specific(self):
+        srcs = [re.search(r'<div class="story-art"[^>]*>\s*<img src="([^"]+)"', c) for c in self.cards()]
+        self.assertTrue(all(srcs), "every service needs its own picture")
+        srcs = [m.group(1) for m in srcs]
+        self.assertEqual(len(set(srcs)), 6)
+        for src in srcs:
+            self.assertTrue((ROOT / src).is_file(), src)
+            self.assertLess((ROOT / src).stat().st_size, 250_000, src)
+        self.assertNotIn("shape-", self.stack())
+
+    def test_client_logos_are_single_colour_and_sized(self):
+        logos = self.section("logos")
+        imgs = re.findall(r'<img src="assets/img/clients/([a-z-]+)\.png" alt="[^"]+" loading="lazy" width="(\d+)" height="(\d+)">', logos)
+        self.assertEqual(len(imgs), logos.count("<img"))
+        self.assertEqual(len(imgs), 26)
+        for name, w, h in imgs:
+            self.assertLessEqual(int(w), 132, name)
+            self.assertLessEqual(int(h), 46, name)
+            self.assertGreater(int(w) * int(h), 1600, name)
+        try:
+            from PIL import Image
+        except ImportError:
+            return
+        for name, _, _ in imgs:
+            im = Image.open(ROOT / f"assets/img/clients/{name}.png").convert("RGBA")
+            colours = {px[:3] for px in im.getdata() if px[3] > 0}
+            self.assertEqual(len(colours), 1, name)
+
+    def test_contact_label_is_consistent(self):
+        for f in ("index.html", "blog/index.html"):
+            src = (ROOT / f).read_text(encoding="utf-8")
+            labels = set(re.findall(r"data-open-contact>([^<]+)<", src))
+            self.assertEqual(labels, {"Let's Talk"}, f)
+        hero = self.section("hero")
+        self.assertIn('href="#services">See how we work<', hero)
 
     def test_team_cards_open_a_bio_dialog(self):
         src = (ROOT / "index.html").read_text(encoding="utf-8")

@@ -89,8 +89,22 @@
       const gap = parseFloat(getComputedStyle(tq).columnGap) || 0;
       tq.scrollBy({ left: dir * (card ? card.getBoundingClientRect().width + gap : 320) });
     };
-    document.getElementById("tq-prev")?.addEventListener("click", () => step(-1));
-    document.getElementById("tq-next")?.addEventListener("click", () => step(1));
+    const prev = document.getElementById("tq-prev");
+    const next = document.getElementById("tq-next");
+    prev?.addEventListener("click", () => step(-1));
+    next?.addEventListener("click", () => step(1));
+    // Arrows switch off at either end, so they never look live while doing nothing.
+    const ends = () => {
+      const max = tq.scrollWidth - tq.clientWidth;
+      if (prev) prev.disabled = tq.scrollLeft <= 4;
+      if (next) next.disabled = tq.scrollLeft >= max - 4;
+      // Keep keyboard focus on a live arrow instead of losing it with the disabled one.
+      if (document.activeElement === next && next.disabled) prev?.focus();
+      if (document.activeElement === prev && prev.disabled) next?.focus();
+    };
+    tq.addEventListener("scroll", ends, { passive: true });
+    window.addEventListener("resize", ends);
+    ends();
     tq.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }

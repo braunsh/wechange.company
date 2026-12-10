@@ -161,3 +161,12 @@ These supersede the matching items above.
 
 - File layout, CSS organisation, exact breakpoints and spacing.
 - Image optimisation (resize/compress to sensible widths).
+
+## Revision 2026-12-10 (design critique fixes 3, 4, 5, 6, 9, 12)
+
+- Services follow the three steps: each card carries a step tag (1 · Understand, 2 · Work Together, 3 · Make It Last). The assessment ("Find where AI is helping delivery") comes first and is the lead card; the other five are smaller.
+- Service headings use one pattern, sentence-case verb phrases with no full stop. "Product Management" is gone; its sub-line became the heading. Approved by the owner as a critique fix.
+- Each service has its own line drawing in the brand colours instead of the sphere art. The per-card Let's Talk buttons are replaced by one at the end of the section, in the statement block.
+- Client logos: single-colour transparent PNGs, trimmed, sized by optical area. All 26 kept; which clients to drop is the owner's call.
+- One contact label everywhere ("Let's Talk"); the hero's secondary button reads "See how we work".
+- Testimonial arrows disable at either end of the carousel.
