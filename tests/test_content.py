@@ -254,6 +254,15 @@ class Pages(unittest.TestCase):
             if "data-open-contact" in src:
                 self.assertTrue('id="contact-modal"' in src, f"{f} lacks the contact dialog")
 
+    def test_local_css_and_js_are_versioned(self):
+        # Browsers keep old copies of these files; a version in the link forces the new one after each change.
+        for f in ("index.html", "blog/index.html"):
+            src = (ROOT / f).read_text(encoding="utf-8")
+            links = re.findall(r'(?:href|src)="((?:\.\./)?(?:css|js)/[^"]+)"', src)
+            self.assertTrue(links, f)
+            for link in links:
+                self.assertRegex(link, r"\?v=\d{8}[a-z]?$", f"{f}: {link}")
+
     def test_menu_toggle_precedes_nav(self):
         # Keyboard users must reach the menu links right after opening the mobile menu.
         for f in ("index.html", "blog/index.html"):

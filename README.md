@@ -44,3 +44,7 @@ A full re-capture (`python3 -I scripts/capture.py`, no flag) downloads every ima
 use it only if images themselves changed.
 
 Design: `docs/superpowers/specs/2026-12-10-facelift-design.md`
+
+## After changing CSS or JS
+
+Bump the `?v=` date in the stylesheet and script links in `index.html` and `blog/index.html` (for example `?v=20261211a`), so browsers fetch the new files instead of an old cached copy.
